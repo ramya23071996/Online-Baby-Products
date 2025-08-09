@@ -1,0 +1,209 @@
+{% extends 'shop/base.html' %}
+{% load static %}
+{% block content %}
+<div class="container py-4">
+  <!-- Breadcrumb -->
+  <nav aria-label="breadcrumb">
+    <ol class="breadcrumb fw-medium">
+      <li class="breadcrumb-item"><a style="text-decoration: none;color: black;" href="{% url 'home' %}">Home</a></li>
+      <li class="breadcrumb-item">Products</li>
+      <li class="breadcrumb-item active fw-bold" aria-current="page">Boys Fashion</li>
+    </ol>
+  </nav>
+
+  <!-- Filter Button -->
+  <div class="d-flex justify-content-end mb-3">
+    <div class="dropdown">
+      <button class="btn btn-outline-dark dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false">
+        <i class="bi bi-funnel"></i> Filter
+      </button>
+      <ul class="dropdown-menu">
+        <li><a class="dropdown-item" href="#">Price(100-1000)</a></li>
+        <li><a class="dropdown-item" href="#">Price(1000-1500)</a></li>
+        <li><a class="dropdown-item" href="#">Price(1500-2000)</a></li>
+        <li><a class="dropdown-item" href="#">Free Shipping(8)</a></li>
+        <li><a class="dropdown-item" href="#">Discounts(6)</a></li>
+      </ul>
+    </div>
+  </div>
+
+<!-- Best Sellers Section -->
+    <div class="row justify-content-center gy-5 gx-4 ps-5 pe-5">
+      <!-- Card 1 -->
+      <div class="col-lg-4 col-md-6 col-sm-12 d-flex mb-5">
+        <div class="product-card position-relative flex-fill" style="transform: scale(0.9);border:2px solid #00CFE8">
+          <div class="new-tag">NEW</div>
+          <img src="{% static 'images/dress1.png' %}" class="product-image" alt="wipes">
+          <div class="product-footer d-flex justify-content-between align-items-center flex-wrap">
+            <div>
+              <div class="product-title">Mama Miel Baby</div>
+              <div class="stars">★★★★★</div>
+              <div class="price-section">
+                <span class="mrp">MRP ₹3600.00</span>
+                <span class="price">Price ₹3199.00</span>
+              </div>
+            </div>
+           <form method="post" action="{% url 'add_to_cart' %}">
+                    {% csrf_token %}
+                    <input type="hidden" name="product_name" value="Mama Miel Baby">
+                    <input type="hidden" name="price" value="3199.00">
+                    <input type="hidden" name="image" value="{% static 'images/dress1.png' %}">
+                    <button type="submit" class="buy-btn">Buy</button>
+                  </form>
+          </div>
+        </div>
+      </div>
+
+      <!-- Card 2 -->
+      <div class="col-lg-4 col-md-6 col-sm-12 d-flex mb-5">
+        <div class="product-card position-relative flex-fill"style="transform: scale(0.9);border:2px solid #00CFE8">
+          <div class="new-tag">NEW</div>
+          <img src="{% static 'images/boy2.png' %}" class="product-image" alt="Mama Miel Baby">
+          <div class="product-footer d-flex justify-content-between align-items-center flex-wrap">
+            <div>
+              <div class="product-title">Calab</div>
+              <div class="stars">★★★★★</div>
+              <div class="price-section">
+                <span class="mrp">MRP ₹2300.00</span>
+                <span class="price">Price ₹1800.00</span>
+              </div>
+            </div>
+            <form method="post" action="{% url 'add_to_cart' %}">
+                    {% csrf_token %}
+                    <input type="hidden" name="product_name" value="Calab">
+                    <input type="hidden" name="price" value="1800.00">
+                    <input type="hidden" name="image" value="{% static 'images/boy2.png' %}">
+                    <button type="submit" class="buy-btn">Buy</button>
+                  </form>
+          </div>
+        </div>
+      </div>
+
+      <!-- Card 3 -->
+      <div class="col-lg-4 col-md-6 col-sm-12 d-flex mb-5">
+        <div class="product-card position-relative flex-fill"style="transform: scale(0.9);border:2px solid #00CFE8">
+          <div class="new-tag">NEW</div>
+          <img src="{% static 'images/boy3.png' %}" class="product-image" alt="Zibuyu">
+          <div class="product-footer d-flex justify-content-between align-items-center flex-wrap">
+            <div>
+              <div class="product-title">Mee Mee Premium</div>
+              <div class="stars">★★★★★</div>
+              <div class="price-section">
+                <span class="mrp">MRP ₹2466.00</span>
+                <span class="price">Price ₹1399.00</span>
+              </div>
+            </div>
+            <form method="post" action="{% url 'add_to_cart' %}">
+                    {% csrf_token %}
+                    <input type="hidden" name="product_name" value="Mee Mee Premium">
+                    <input type="hidden" name="price" value="1399.00">
+                    <input type="hidden" name="image" value="{% static 'images/boy3.png' %}">
+                    <button type="submit" class="buy-btn">Buy</button>
+                  </form>
+          </div>
+        </div>
+      </div>
+
+      <!-- Card 4 -->
+      <div class="col-lg-4 col-md-6 col-sm-12 d-flex mb-5">
+        <div class="product-card position-relative flex-fill"style="transform: scale(0.9);border:2px solid #00CFE8">
+          <div class="new-tag">NEW</div>
+          <img src="{% static 'images/boy6.png' %}" class="product-image" alt="Product 4">
+          <div class="product-footer d-flex justify-content-between align-items-center flex-wrap">
+            <div>
+              <div class="product-title">Saphis</div>
+              <div class="stars">★★★★★</div>
+              <div class="price-section">
+                <span class="mrp">MRP ₹2100.00</span>
+                <span class="price">Price ₹1800.00</span>
+              </div>
+            </div>
+            <form method="post" action="{% url 'add_to_cart' %}">
+                    {% csrf_token %}
+                    <input type="hidden" name="product_name" value="Saphis">
+                    <input type="hidden" name="price" value="1800.00">
+                    <input type="hidden" name="image" value="{% static 'images/boy6.png' %}">
+                    <button type="submit" class="buy-btn">Buy</button>
+                  </form>
+          </div>
+        </div>
+      </div>
+
+      <!-- Card 5 -->
+      <div class="col-lg-4 col-md-6 col-sm-12 d-flex mb-5">
+        <div class="product-card position-relative flex-fill"style="transform: scale(0.9);border:2px solid #00CFE8">
+          <div class="new-tag">NEW</div>
+          <img src="{% static 'images/boy4.png' %}" class="product-image" alt="Product 5">
+          <div class="product-footer d-flex justify-content-between align-items-center flex-wrap">
+            <div>
+              <div class="product-title">Archer</div>
+              <div class="stars">★★★★★</div>
+              <div class="price-section">
+                <span class="mrp">MRP ₹1466.00</span>
+                <span class="price">Price ₹1399.00</span>
+              </div>
+            </div>
+            <form method="post" action="{% url 'add_to_cart' %}">
+                    {% csrf_token %}
+                    <input type="hidden" name="product_name" value="Archer">
+                    <input type="hidden" name="price" value="1399.00">
+                    <input type="hidden" name="image" value="{% static 'images/boy4.png' %}">
+                    <button type="submit" class="buy-btn">Buy</button>
+                  </form>
+          </div>
+        </div>
+      </div>
+
+      <!-- Card 6 -->
+      <div class="col-lg-4 col-md-6 col-sm-12 d-flex mb-5">
+        <div class="product-card position-relative flex-fill"style="transform: scale(0.9);border:2px solid #00CFE8">
+          <div class="new-tag">NEW</div>
+          <img src="{% static 'images/boy5.png' %}" class="product-image" alt="Product 6">
+          <div class="product-footer d-flex justify-content-between align-items-center flex-wrap">
+            <div>
+              <div class="product-title">Marcus</div>
+              <div class="stars">★★★★★</div>
+              <div class="price-section">
+                <span class="mrp">MRP ₹14660.00</span>
+                <span class="price">Price ₹1199.00</span>
+              </div>
+            </div>
+            <form method="post" action="{% url 'add_to_cart' %}">
+                    {% csrf_token %}
+                    <input type="hidden" name="product_name" value="Marcus">
+                    <input type="hidden" name="price" value="1199.00">
+                    <input type="hidden" name="image" value="{% static 'images/boy5.png' %}">
+                    <button type="submit" class="buy-btn">Buy</button>
+                  </form>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+<div class="d-flex justify-content-center my-4">
+  <nav>
+    <ul class="pagination custom-pagination mb-0">
+      <li class="page-item">
+        <a class="page-link" href="#" aria-label="Previous">
+          <span aria-hidden="true">&lsaquo;</span>
+        </a>
+      </li>
+      <li class="page-item active"><a class="page-link" href="#">1</a></li>
+      <li class="page-item"><a class="page-link" href="#">2</a></li>
+      <li class="page-item"><a class="page-link" href="#">3</a></li>
+      <li class="page-item"><a class="page-link" href="#">4</a></li>
+      <li class="page-item"><a class="page-link" href="#">6</a></li>
+      <li class="page-item"><a class="page-link" href="#">7</a></li>
+      <li class="page-item">
+        <a class="page-link" href="#" aria-label="Next">
+          <span aria-hidden="true">&rsaquo;</span>
+        </a>
+      </li>
+    </ul>
+  </nav>
+</div>
+
+
+    </div>
+{% endblock %}

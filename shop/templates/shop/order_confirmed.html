@@ -1,0 +1,489 @@
+{% extends 'shop/base.html' %}
+{% block content %}
+<style>
+    .celebration-container {
+        text-align: center;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        position: relative;
+        z-index: 10;
+        max-width: 100%;
+        padding: 40px 20px;
+    }
+
+    .celebration-circle {
+        width: 200px;
+        height: 200px;
+        background: linear-gradient(45deg, #f0860e, #fed976);
+        border-radius: 50%;
+        margin: 0 auto 30px;
+        position: relative;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        box-shadow: 0 20px 40px rgba(253, 180, 98, 0.3);
+        animation: pulse 2s ease-in-out infinite;
+    }
+
+    .checkmark {
+        width: 80px;
+        height: 80px;
+        background: #4ecdc4;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        animation: checkmarkPop 0.8s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+    }
+
+    .checkmark::after {
+        content: '✓';
+        color: white;
+        font-size: 40px;
+        font-weight: bold;
+    }
+
+    .order-id {
+        color: #201e1f;
+        font-size: 14px;
+        font-weight: 600;
+        margin-bottom: 20px;
+        letter-spacing: 0.5px;
+    }
+
+    .completion-title {
+        color: #247cd3;
+        font-size: 28px;
+        font-weight: 700;
+        margin-bottom: 20px;
+        animation: slideUp 1s ease-out 0.5s both;
+    }
+
+    .completion-message {
+        color: #7f8c8d;
+        font-size: 16px;
+        line-height: 1.6;
+        max-width: 400px;
+        margin: 0 auto;
+        animation: slideUp 1s ease-out 0.7s both;
+    }
+
+    /* Floating celebration elements */
+.circle-large {
+    background: radial-gradient(circle, #4ecdc4, #1a535c);
+    box-shadow: 0 0 10px rgba(78, 205, 196, 0.6);
+}
+
+.circle-medium {
+    background: linear-gradient(45deg, #ff6b6b, #f06595);
+    border: 2px solid #fff;
+}
+
+.confetti {
+    box-shadow: 0 0 5px rgba(0, 0, 0, 0.2);
+}
+
+.triangle-1 {
+    border-bottom: 10px solid #e91e63;
+    filter: drop-shadow(2px 2px 2px rgba(0,0,0,0.2));
+}
+
+.triangle-2 {
+    border-bottom: 12px solid #ff9f43;
+    transform: scale(1.1);
+}
+
+.diamond {
+    background: linear-gradient(135deg, #feca57, #ff9f43);
+    box-shadow: 0 0 8px rgba(254, 202, 87, 0.5);
+}
+
+.arc {
+    border-color: #e91e63 #e91e63 transparent transparent;
+    background: transparent;
+}
+
+
+.circle-large {
+    animation: slideLeftRight 3s ease-in-out infinite;
+}
+
+.circle-medium {
+    animation: pulse 2.5s ease-in-out infinite;
+}
+
+.confetti-1 {
+    animation: zigzag 3s ease-in-out infinite;
+}
+
+.confetti-2 {
+    animation: spiral 4s linear infinite;
+}
+
+.confetti-3 {
+    animation: float3 2.8s ease-in-out infinite;
+}
+
+.confetti-4 {
+    animation: flip 3s ease-in-out infinite;
+}
+
+.confetti-5 {
+    animation: slideUpDown 0.1s ease-in-out infinite;
+}
+
+.triangle-1 {
+    animation: rotate1 3s linear infinite;
+}
+
+.triangle-2 {
+    animation: rotate2 3.5s linear infinite;
+}
+
+.diamond {
+    animation: bounce 2s ease-in-out infinite;
+}
+
+.arc {
+    animation: wiggle 2.5s ease-in-out infinite;
+}
+
+    /* Position elements around the screen */
+    .pos-1 {
+        top: 15%;
+        left: 10%;
+    }
+
+    .pos-2 {
+        top: 25%;
+        right: 15%;
+    }
+
+    .pos-3 {
+        top: 60%;
+        left: 8%;
+    }
+
+    .pos-4 {
+        top: 70%;
+        right: 12%;
+    }
+
+    .pos-5 {
+        top: 40%;
+        left: 20%;
+    }
+
+    .pos-6 {
+        top: 35%;
+        right: 25%;
+    }
+
+    .pos-7 {
+        top: 80%;
+        left: 30%;
+    }
+
+    .pos-8 {
+        top: 20%;
+        left: 40%;
+    }
+
+    .pos-9 {
+        top: 75%;
+        right: 30%;
+    }
+
+    .pos-10 {
+        top: 45%;
+        right: 8%;
+    }
+
+    .pos-11 {
+        top: 55%;
+        left: 15%;
+    }
+
+    .pos-12 {
+        top: 30%;
+        right: 40%;
+    }
+
+    .pos-13 {
+        top: 65%;
+        right: 45%;
+    }
+
+    .pos-14 {
+        top: 85%;
+        left: 45%;
+    }
+
+    .pos-15 {
+        top: 10%;
+        right: 35%;
+    }
+
+    /* Animations */
+   
+@keyframes float1 {
+    0% { transform: translateY(0) rotate(0deg); }
+    50% { transform: translateY(-20px) rotate(10deg); }
+    100% { transform: translateY(0) rotate(0deg); }
+}
+
+@keyframes float2 {
+    0% { transform: translateY(0); }
+    50% { transform: translateY(-25px); }
+    100% { transform: translateY(0); }
+}
+
+@keyframes float3 {
+    0% { transform: translateY(0) scale(1); }
+    50% { transform: translateY(-15px) scale(1.2); }
+    100% { transform: translateY(0) scale(1); }
+}
+
+@keyframes float4 {
+    0% { transform: translateY(0) rotate(-5deg); }
+    50% { transform: translateY(-30px) rotate(5deg); }
+    100% { transform: translateY(0) rotate(-5deg); }
+}
+
+@keyframes float5 {
+    0% { transform: translateY(0); opacity: 1; }
+    50% { transform: translateY(-20px); opacity: 0.6; }
+    100% { transform: translateY(0); opacity: 1; }
+}
+
+@keyframes float6 {
+    0% { transform: translateY(0) scale(1); }
+    50% { transform: translateY(-10px) scale(1.1); }
+    100% { transform: translateY(0) scale(1); }
+}
+
+@keyframes float7 {
+    0% { transform: translateY(0) rotate(0deg); }
+    50% { transform: translateY(-15px) rotate(15deg); }
+    100% { transform: translateY(0) rotate(0deg); }
+}
+
+@keyframes rotate1 {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+}
+
+@keyframes rotate2 {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(-360deg); }
+}
+
+@keyframes bounce {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-20px); }
+}
+
+@keyframes wiggle {
+    0%, 100% { transform: rotate(0deg); }
+    25% { transform: rotate(5deg); }
+    75% { transform: rotate(-5deg); }
+}
+
+
+
+
+    /* Responsive design */
+    @media (max-width: 768px) {
+        .celebration-circle {
+            width: 150px;
+            height: 150px;
+        }
+
+        .checkmark {
+            width: 60px;
+            height: 60px;
+        }
+
+        .checkmark::after {
+            font-size: 30px;
+        }
+
+        .completion-title {
+            font-size: 24px;
+        }
+
+        .completion-message {
+            font-size: 14px;
+        }
+    }
+</style>
+<nav aria-label="breadcrumb">
+    <ol class="breadcrumb fw-medium">
+        <li class="breadcrumb-item"><a style="text-decoration: none;color: black;" href="{% url 'home' %}">Home</a></li>
+        <li class="breadcrumb-item">Add to cart</li>
+        <li class="breadcrumb-item">Payments</li>
+        <li class="breadcrumb-item active fw-bold" aria-current="page">Order Confirmed</li>
+    </ol>
+</nav>
+
+<div class="celebration-container">
+    <div class="celebration-circle">
+        <div class="checkmark"></div>
+    </div>
+
+    <div class="order-id">Order ID: OCD1232</div>
+
+    <h1 class="completion-title">Your Order Is Completed!</h1>
+
+    <p class="completion-message">
+        Thank you for your order! Your order is being processed and will be completed within 3-6 hours. You will receive
+        an email confirmation when your order is completed.
+    </p>
+</div>
+
+<!-- Celebration Elements -->
+<!-- Large circles -->
+<div class="celebration-element circle-large pos-1"></div>
+<div class="celebration-element circle-large pos-10"></div>
+
+<!-- Medium circles -->
+<div class="celebration-element circle-medium pos-3"></div>
+<div class="celebration-element circle-medium pos-6"></div>
+<div class="celebration-element circle-medium pos-12"></div>
+
+<!-- Small confetti circles -->
+<div class="celebration-element confetti confetti-1 pos-2"></div>
+<div class="celebration-element confetti confetti-1 pos-2"></div>
+<div class="celebration-element confetti confetti-2 pos-4"></div>
+<div class="celebration-element confetti confetti-3 pos-5"></div>
+<div class="celebration-element confetti confetti-4 pos-7"></div>
+<div class="celebration-element confetti confetti-5 pos-9"></div>
+<div class="celebration-element confetti confetti-1 pos-11"></div>
+<div class="celebration-element confetti confetti-2 pos-13"></div>
+<div class="celebration-element confetti confetti-3 pos-15"></div>
+
+<!-- Triangular elements -->
+<div class="celebration-element triangle triangle-1 pos-8"></div>
+<div class="celebration-element triangle triangle-2 pos-14"></div>
+
+<!-- Diamond shapes -->
+<div class="celebration-element diamond pos-5"></div>
+<div class="celebration-element diamond pos-11"></div>
+
+<!-- Arc shapes -->
+<div class="celebration-element arc pos-2"></div>
+<div class="celebration-element arc pos-9"></div>
+<div class="celebration-element arc pos-13"></div>
+
+<script>
+    // Add more dynamic confetti on page load
+    function createConfetti() {
+        const colors = ['#4ecdc4', '#ff6b6b', '#ffd93d', '#ff9ff3', '#54a0ff', '#e91e63', '#ff9f43', '#feca57'];
+
+        for (let i = 0; i < 20; i++) {
+            setTimeout(() => {
+                const confetti = document.createElement('div');
+                confetti.className = 'celebration-element confetti';
+                confetti.style.background = colors[Math.floor(Math.random() * colors.length)];
+                confetti.style.left = Math.random() * 100 + '%';
+                confetti.style.top = Math.random() * 100 + '%';
+                confetti.style.animation = `float${Math.floor(Math.random() * 5) + 1} ${2 + Math.random() * 2}s ease-in-out infinite`;
+                confetti.style.animationDelay = Math.random() * 2 + 's';
+
+                document.body.appendChild(confetti);
+
+                // Remove confetti after animation
+                setTimeout(() => {
+                    if (confetti.parentNode) {
+                        confetti.parentNode.removeChild(confetti);
+                    }
+                }, 5000);
+            }, i * 100);
+        }
+    }
+
+    // Create falling confetti effect
+    function createFallingConfetti() {
+        const colors = ['#4ecdc4', '#ff6b6b', '#ffd93d', '#ff9ff3', '#54a0ff'];
+
+        for (let i = 0; i < 50; i++) {
+            setTimeout(() => {
+                const particle = document.createElement('div');
+                particle.style.position = 'absolute';
+                particle.style.width = Math.random() * 8 + 4 + 'px';
+                particle.style.height = particle.style.width;
+                particle.style.background = colors[Math.floor(Math.random() * colors.length)];
+                particle.style.borderRadius = Math.random() > 0.5 ? '50%' : '0';
+                particle.style.left = Math.random() * 100 + '%';
+                particle.style.top = '-10px';
+                particle.style.pointerEvents = 'none';
+                particle.style.zIndex = '5';
+
+                document.body.appendChild(particle);
+
+                // Animate falling
+                const fall = particle.animate([
+                    { transform: 'translateY(0) rotate(0deg)', opacity: 1 },
+                    { transform: `translateY(${window.innerHeight + 50}px) rotate(720deg)`, opacity: 0 }
+                ], {
+                    duration: 3000 + Math.random() * 2000,
+                    easing: 'cubic-bezier(0.25, 0.46, 0.45, 0.94)'
+                });
+
+                fall.onfinish = () => {
+                    if (particle.parentNode) {
+                        particle.parentNode.removeChild(particle);
+                    }
+                };
+            }, i * 50);
+        }
+    }
+
+    // Start celebrations when page loads
+    window.addEventListener('load', () => {
+        setTimeout(createConfetti, 500);
+        setTimeout(createFallingConfetti, 1000);
+
+        // Repeat confetti every 5 seconds
+        setInterval(() => {
+            createFallingConfetti();
+        }, 8000);
+    });
+
+    // Add click interaction to create more celebration
+    document.querySelector('.celebration-circle').addEventListener('click', () => {
+        createFallingConfetti();
+
+        // Add a burst effect
+        const burst = document.createElement('div');
+        burst.style.position = 'absolute';
+        burst.style.width = '200px';
+        burst.style.height = '200px';
+        burst.style.border = '3px solid #4ecdc4';
+        burst.style.borderRadius = '50%';
+        burst.style.left = '50%';
+        burst.style.top = '50%';
+        burst.style.transform = 'translate(-50%, -50%)';
+        burst.style.pointerEvents = 'none';
+        burst.style.zIndex = '15';
+
+        document.body.appendChild(burst);
+
+        const burstAnimation = burst.animate([
+            { transform: 'translate(-50%, -50%) scale(1.5)', opacity: 1 },
+            { transform: 'translate(-50%, -50%) scale(6)', opacity: 0 }
+        ], {
+            duration: 600,
+            easing: 'ease-out'
+        });
+
+        burstAnimation.onfinish = () => {
+            if (burst.parentNode) {
+                burst.parentNode.removeChild(burst);
+            }
+        };
+    });
+</script>
+{% endblock %}

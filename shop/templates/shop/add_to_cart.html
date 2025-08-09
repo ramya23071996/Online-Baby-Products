@@ -1,0 +1,97 @@
+{% extends 'shop/base.html' %}
+{% load static %}
+
+
+{% block content %}
+<nav aria-label="breadcrumb">
+    <ol class="breadcrumb fw-medium">
+      <li class="breadcrumb-item"><a style="text-decoration: none;color: black;" href="{% url 'home' %}">Home</a></li>
+      <li class="breadcrumb-item">Products</li>
+      <li class="breadcrumb-item active fw-bold" aria-current="page">Add to Cart</li>
+    </ol>
+  </nav>
+
+<div class="container py-4" style="max-width: 95%;">
+
+  <!-- Cart Items - Full width -->
+  <div class="mb-4">
+    <div class="d-flex fw-bold justify-content-between border px-3 py-3 mb-3">
+      <div>Product</div>
+      <div>Price</div>
+      <div>Quantity</div>
+      <div>Subtotal</div>
+    </div>
+  {% for item in cart_items %}
+  <div class="product-card position-relative d-flex align-items-center justify-content-between mb-3 p-3 border rounded">
+    <!-- Remove Button -->
+    <a href="{% url 'remove_cart_item' item.id %}"
+       class="btn btn-sm btn-primary rounded-circle position-absolute top-0 end-0 m-2 d-flex align-items-center justify-content-center"
+       style="width: 25px; height: 25px; padding: 0;">
+      &times;
+    </a>
+
+    <!-- Image + Name -->
+    <div class="d-flex align-items-center">
+      {% if item.product.image %}
+        <img src="{% static 'images/' %}{{ item.product.image }}" alt="{{ item.product.name }}" width="60" height="60" class="me-3 rounded">
+      {% else %}
+        <img src="{% static 'images/default-product.png' %}" alt="No Image" width="60" height="60" class="me-3 rounded">
+      {% endif %}
+      <strong>{{ item.product.name }}</strong>
+    </div>
+
+    <!-- Price -->
+    <span>₹{{ item.product.price }}</span>
+
+    <!-- Quantity Dropdown -->
+    <form method="get" action="{% url 'update_quantity' item.id %}">
+      <select name="quantity" onchange="this.form.submit()" class="form-select">
+        {% for i in range %}
+          <option value="{{ i }}" {% if item.quantity == i %}selected{% endif %}>{{ i }}</option>
+        {% endfor %}
+      </select>
+    </form>
+
+    <!-- Subtotal -->
+    <span>₹{{ item.subtotal }}</span>
+  </div>
+{% empty %}
+  <p>Your cart is empty.</p>
+{% endfor %}
+    <!-- Coupon Input -->
+    <form method="get" action="{% url 'add_to_cart' %}" class="d-flex mt-4">
+      <div class="coupon-box d-flex align-items-center me-3">
+        <i class="bi bi-tag me-2"></i>
+        <input type="text" name="coupon" placeholder="Coupon Code" class="form-control border-0 bg-transparent" value="{{ applied_coupon }}">
+      </div>
+      <button type="submit" class="apply-btn">Apply Coupon</button>
+    </form>
+    
+  </div>
+
+  <!-- Cart Summary Below -->
+  <div class="d-flex justify-content-end">
+    <div class="cart-box" style="width: 100%; max-width: 400px;">
+      <h5>Cart Total</h5>
+      <div class="d-flex justify-content-between py-2 border-bottom">
+        <span>Subtotal:</span>
+        <span>₹{{ subtotal }}</span>
+      </div>
+      <div class="d-flex justify-content-between py-2 border-bottom">
+        <span>Discount:</span>
+        <span>₹{{ discount }}</span>
+      </div>
+      <div class="d-flex justify-content-between py-2 border-bottom">
+        <span>Shipping:</span>
+        <span>Free</span>
+      </div>
+      <div class="d-flex justify-content-between py-2 fw-bold">
+        <span>Total:</span>
+        <span>₹{{ total }}</span>
+      </div>
+      <a href="{% url 'payment' %}" class="btn checkout-btn w-100 mt-3">Proceed to Checkout</a>
+    </div>
+  </div>
+</div>
+
+{% endblock %}

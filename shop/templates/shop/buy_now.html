@@ -1,0 +1,160 @@
+{% extends 'shop/base.html' %}
+{% load static %}
+
+{% block content %}
+<style>
+    .main-image {
+        transition: transform 0.3s ease;
+        height: 600px;
+        object-fit: contain;
+    }
+
+    .main-image:hover {
+        transform: scale(0.50);
+    }
+
+    .dot {
+        height: 12px;
+        width: 12px;
+        background-color: #bbb;
+        border-radius: 50%;
+        display: inline-block;
+        margin: 4px;
+    }
+
+    .dot.active {
+        background-color: #0d6efd;
+    }
+
+    .thumbnail-img {
+        width: 100%;
+        height: 100%;
+        cursor: pointer;
+        border: 2px solid transparent;
+        transition: border-color 0.3s ease;
+    }
+
+    .thumbnail-img:hover {
+        border-color: rgb(28, 11, 11);
+    }
+
+    .left-thumbnails {
+        width: 250px;
+        height: 250px;
+    }
+
+    .product-section {
+        min-height: 600px;
+    }
+</style>
+
+<nav aria-label="breadcrumb">
+    <ol class="breadcrumb fw-medium">
+      <li class="breadcrumb-item"><a style="text-decoration: none;color: black;" href="{% url 'home' %}">Home</a></li>
+      <li class="breadcrumb-item">Products</li>
+      <li class="breadcrumb-item active fw-bold" aria-current="page">Check Out</li>
+    </ol>
+  </nav>
+
+
+<div class="container py-5">
+    <div class="row product-section">
+        <!-- Left + Middle Section -->
+        <div class="col-md-7 d-flex">
+
+            <!-- Thumbnails -->
+            <div class="d-flex flex-column justify-content-between
+       align-items-center bg-white p-2 left-thumbnails me-2">
+                <img src="{% static 'images/dia1.png' %}" class="img-thumbnail mb-2 thumbnail-img" width="90"
+                    onclick="changeImage(this.src)">
+                <img src="{% static 'images/dia2.png' %}" class="img-thumbnail mb-2 thumbnail-img" width="90"
+                    onclick="changeImage(this.src)">
+                <img src="{% static 'images/dia3.png' %}" class="img-thumbnail mb-2 thumbnail-img" width="90"
+                    onclick="changeImage(this.src)">
+                <img src="{% static 'images/diaper4.png' %}" class="img-thumbnail mb-2 thumbnail-img" width="90"
+                    onclick="changeImage(this.src)">
+            </div>
+
+            <!-- Main Image -->
+            <div class="position-relative d-flex justify-content-center align-items-center p-4 rounded w-100" style="background-color:#a8eafa ;">
+                <span class="badge bg-info text-dark position-absolute top-0 end-0 p-2">Coupon: EB55</span>
+                <img id="main-product-image" src="{% static 'images/dia1.png' %}" class="img-fluid rounded main-image"
+                    alt="Product Image">
+            </div>
+        </div>
+
+        <!-- Right Section -->
+        <div class="col-md-5">
+            <h4><strong>New Born Pampers Active Baby Diapers, Small, 22 Count & Pampers Baby Dry Diapers</strong></h4>
+            <p class="text-warning mb-1">
+                ★★★★★ <span class="text-muted">(18 Reviews)</span> | <span class="text-success">In Stock</span>
+            </p>
+            <p class="text-muted">Give your baby the gentle care they deserve with EarthBubs Premium Baby Pampers,
+                designed for all-day comfort and protection. Crafted with ultra-soft, breathable materials, these
+                diapers keep your little one dry, happy, and rash-free...</p>
+
+            <p><strong>Colours:</strong>
+                <span class="badge rounded-circle bg-primary me-2">&nbsp;</span>
+                <span class="badge rounded-circle bg-danger me-2">&nbsp;</span>
+                <span class="badge rounded-circle bg-warning">&nbsp;</span>
+            </p>
+            <p><strong>Size:</strong> Free Size</p>
+
+            <p><span class="text-muted text-decoration-line-through">MRP ₹1044.00</span> &nbsp;
+                <span class="fs-4 fw-bold">Sale Price ₹700.00</span>
+            </p>
+
+            <!-- Quantity -->
+            <form method="POST" action="{% url 'add_to_cart' %}">
+                {% csrf_token %}
+                <div class="input-group mb-3" style="width: 150px;">
+                    <button class="btn btn-outline-secondary" type="button" id="decrease">-</button>
+                    <input type="text" class="form-control text-center" name="quantity" id="quantity" value="2"
+                        readonly />
+                    <button class="btn btn-outline-secondary" type="button" id="increase">+</button>
+                </div>
+
+                <!-- Buy Button -->
+                <button type="submit" class="btn btn-info px-4 fw-bold">Buy Now</button>
+            </form>
+
+            <!-- Delivery Info -->
+            <div class="mt-4 border p-3 rounded">
+                <div class="mb-2">
+                    <i class="bi bi-truck me-2"></i><strong>Free Delivery</strong><br>
+                    <small>Enter your postal code for Delivery Availability</small>
+                </div>
+                <hr>
+                <div>
+                    <i class="bi bi-arrow-clockwise me-2"></i><strong>Return Delivery</strong><br>
+                    <small>Free 7 Days Delivery Returns. <a href="#">Details</a></small>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Carousel Dots -->
+    <div class="text-left mt-4" style="padding-left: 400px;">
+        <span class="dot active"></span>
+        <span class="dot"></span>
+        <span class="dot"></span>
+        <span class="dot"></span>
+    </div>
+</div>
+
+<!-- Quantity Script -->
+<script>
+    document.getElementById("increase").addEventListener("click", function () {
+        let qty = document.getElementById("quantity");
+        qty.value = parseInt(qty.value) + 1;
+    });
+    document.getElementById("decrease").addEventListener("click", function () {
+        let qty = document.getElementById("quantity");
+        if (parseInt(qty.value) > 1) qty.value = parseInt(qty.value) - 1;
+    });
+
+    function changeImage(src) {
+        document.getElementById("main-product-image").src = src;
+    }
+</script>
+{% endblock %}

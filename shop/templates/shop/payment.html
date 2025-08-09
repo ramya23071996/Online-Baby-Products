@@ -1,0 +1,599 @@
+{% extends 'shop/base.html' %}
+{% load static %}
+
+{% block content %}
+<style>
+    .paycontainer {
+        display: flex;
+        flex-direction: row;
+        gap: 40px;
+    }
+
+    .form-container {
+        background: white;
+        border-radius: 8px;
+        padding: 30px;
+        box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        width: 800px;
+        margin: 20px
+    }
+
+    .form-title {
+        font-size: 20px;
+        font-weight: 600;
+        color: #333;
+        margin-bottom: 25px;
+        padding-bottom: 10px;
+        border-bottom: 1px solid #e5e7eb;
+    }
+
+    .form-label {
+        color: #374151;
+        font-weight: 500;
+        font-size: 14px;
+        margin-bottom: 8px;
+    }
+
+    .form-control {
+        background-color: #dbeafe;
+        border: 1px solid #bfdbfe;
+        border-radius: 6px;
+        padding: 12px 16px;
+        font-size: 14px;
+        color: #1f2937;
+        transition: all 0.2s ease;
+        height: 48px;
+    }
+
+    .form-control:focus {
+        background-color: #dbeafe;
+        border-color: #3b82f6;
+        box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1);
+        outline: none;
+    }
+
+    .form-control::placeholder {
+        color: #9ca3af;
+    }
+
+    .mb-3 {
+        margin-bottom: 20px !important;
+    }
+
+    .form-check {
+        margin-top: 25px;
+    }
+
+    .form-check-input {
+        width: 18px;
+        height: 18px;
+        margin-top: 2px;
+        margin-right: 10px;
+        accent-color: #3b82f6;
+    }
+
+    .form-check-label {
+        font-size: 14px;
+        color: #6b7280;
+        line-height: 1.4;
+    }
+
+    .invalid-feedback {
+        display: block;
+        width: 100%;
+        margin-top: 0.25rem;
+        font-size: 0.875rem;
+        color: #dc2626;
+    }
+
+    .form-control.is-invalid {
+        border-color: #dc2626;
+        background-color: #fef2f2;
+    }
+
+    .form-control.is-valid {
+        border-color: #16a34a;
+        background-color: #f0fdf4;
+    }
+
+    .required-asterisk {
+        color: #dc2626;
+        margin-left: 2px;
+    }
+
+    .btn-submit {
+        background-color: #3b82f6;
+        border-color: #3b82f6;
+        color: white;
+        padding: 12px 30px;
+        border-radius: 6px;
+        font-weight: 500;
+        margin-top: 20px;
+        width: 100%;
+    }
+
+    .btn-submit:hover {
+        background-color: #2563eb;
+        border-color: #2563eb;
+    }
+
+    .cart-total-container {
+        background: white;
+        border: 1px solid #d1d5db;
+        border-radius: 8px;
+        padding: 25px;
+        width: 450px;
+        height: 450px;
+        margin-top: 30px;
+        box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+    }
+
+    .cart-title {
+        font-size: 16px;
+        font-weight: 600;
+        color: #111827;
+        margin-bottom: 20px;
+        padding-bottom: 8px;
+    }
+
+    .summary-row {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 8px 0;
+        border-bottom: 1px solid #f3f4f6;
+        font-size: 14px;
+    }
+
+    .summary-row:last-of-type {
+        border-bottom: 1px solid #d1d5db;
+        margin-bottom: 15px;
+    }
+
+    .summary-label {
+        color: #6b7280;
+        font-weight: 400;
+    }
+
+    .summary-value {
+        color: #111827;
+        font-weight: 500;
+    }
+
+    .total-row {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 12px 0 20px 0;
+        font-size: 15px;
+        font-weight: 600;
+        color: #111827;
+    }
+
+    .payment-methods {
+        margin-bottom: 20px;
+    }
+
+    .payment-icons {
+        display: flex;
+        gap: 8px;
+        align-items: center;
+        flex-wrap: wrap;
+        margin-bottom: 15px;
+    }
+
+    .payment-icon {
+        width: 40px;
+        height: 28px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        border-radius: 4px;
+        border: 1px solid #d1d5db;
+        background: white;
+        font-size: 12px;
+        font-weight: 600;
+    }
+
+    .gpay {
+        color: #4285f4;
+        font-family: 'Product Sans', sans-serif;
+    }
+
+    .apple-pay {
+        color: #000;
+        font-family: -apple-system, BlinkMacSystemFont, sans-serif;
+    }
+
+    .amazon {
+        background: #ff9900;
+        color: white;
+        font-weight: bold;
+        font-size: 10px;
+    }
+
+    .paypal {
+        background: #003087;
+        color: white;
+        font-weight: bold;
+        font-size: 10px;
+    }
+
+    .mastercard {
+        background: linear-gradient(to right, #eb001b 50%, #f79e1b 50%);
+        color: white;
+        font-weight: bold;
+        font-size: 8px;
+        border-radius: 6px;
+    }
+
+    .add-more {
+        color: #6b7280;
+        font-size: 12px;
+        font-weight: 500;
+        display: flex;
+        align-items: center;
+        gap: 4px;
+    }
+
+    .delivery-option {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        margin-bottom: 20px;
+    }
+
+    .delivery-radio {
+        width: 16px;
+        height: 16px;
+        border: 2px solid #d1d5db;
+        border-radius: 50%;
+        position: relative;
+        cursor: pointer;
+    }
+
+    .delivery-radio.checked {
+        border-color: #111827;
+    }
+
+    .delivery-radio.checked::after {
+        content: '';
+        width: 8px;
+        height: 8px;
+        background: #111827;
+        border-radius: 50%;
+        position: absolute;
+        top: 2px;
+        left: 2px;
+    }
+
+    .delivery-text {
+        font-size: 14px;
+        color: #111827;
+        font-weight: 500;
+    }
+
+    .place-order-btn {
+        width: 100%;
+        background: #06b6d4;
+        color: white;
+        border: none;
+        border-radius: 6px;
+        padding: 12px 20px;
+        font-size: 14px;
+        font-weight: 600;
+        cursor: pointer;
+        transition: background-color 0.2s ease;
+        margin-left: 50px;
+        margin-top: 50px;
+        text-align: center;
+    }
+
+    .place-order-btn:hover {
+        background: #0891b2;
+    }
+
+    .place-order-btn:active {
+        background: #0e7490;
+    }
+
+    .free-shipping {
+        color: #059669;
+        font-weight: 500;
+    }
+</style>
+<nav aria-label="breadcrumb">
+    <ol class="breadcrumb fw-medium">
+        <li class="breadcrumb-item"><a style="text-decoration: none;color: black;" href="{% url 'home' %}">Home</a></li>
+        <li class="breadcrumb-item">Add to cart</li>
+        <li class="breadcrumb-item active fw-bold" aria-current="page">Payments</li>
+    </ol>
+</nav>
+<div class="paycontainer">
+    <div class="form-container">
+        <h2 class="form-title">Details</h2>
+
+        <form id="detailsForm" method="post" action="{% url 'place_order' %}">
+            <!-- Django CSRF Token (add this in your Django template) -->
+            <!-- {% csrf_token %} -->
+
+            <div class="mb-3">
+                <label for="firstName" class="form-label">
+                    First Name<span class="required-asterisk">*</span>
+                </label>
+                <input type="text" class="form-control" id="firstName" name="first_name" required>
+                <div class="invalid-feedback" id="firstName-error"></div>
+            </div>
+
+            <div class="mb-3">
+                <label for="companyName" class="form-label">Company Name</label>
+                <input type="text" class="form-control" id="companyName" name="company_name">
+                <div class="invalid-feedback" id="companyName-error"></div>
+            </div>
+
+            <div class="mb-3">
+                <label for="streetAddress" class="form-label">Street Address</label>
+                <input type="text" class="form-control" id="streetAddress" name="street_address">
+                <div class="invalid-feedback" id="streetAddress-error"></div>
+            </div>
+
+            <div class="mb-3">
+                <label for="apartment" class="form-label">Apartment, floor, etc. (Optional)</label>
+                <input type="text" class="form-control" id="apartment" name="apartment">
+                <div class="invalid-feedback" id="apartment-error"></div>
+            </div>
+
+            <div class="mb-3">
+                <label for="towerCity" class="form-label">
+                    Tower/City<span class="required-asterisk">*</span>
+                </label>
+                <input type="text" class="form-control" id="towerCity" name="tower_city" required>
+                <div class="invalid-feedback" id="towerCity-error"></div>
+            </div>
+
+            <div class="mb-3">
+                <label for="phoneNumber" class="form-label">
+                    Phone Number<span class="required-asterisk">*</span>
+                </label>
+                <input type="tel" class="form-control" id="phoneNumber" name="phone_number" required>
+                <div class="invalid-feedback" id="phoneNumber-error"></div>
+            </div>
+
+            <div class="mb-3">
+                <label for="emailAddress" class="form-label">
+                    Email Address<span class="required-asterisk">*</span>
+                </label>
+                <input type="email" class="form-control" id="emailAddress" name="email_address" required>
+                <div class="invalid-feedback" id="emailAddress-error"></div>
+            </div>
+
+            <div class="form-check">
+                <input class="form-check-input" type="checkbox" id="saveInfo" name="save_info">
+                <label class="form-check-label" for="saveInfo">
+                    Save this information for faster check-out next time
+                </label>
+            </div>
+
+
+
+        </form>
+    </div>
+    <div class="cart-total-container">
+        <h3 class="cart-title">Cart Total</h3>
+
+        <div class="summary-row">
+            <span class="summary-label">Subtotal:</span>
+            <span class="summary-value">₹220K</span>
+        </div>
+
+        <div class="summary-row">
+            <span class="summary-label">Discount:</span>
+            <span class="summary-value">₹250</span>
+        </div>
+
+        <div class="summary-row">
+            <span class="summary-label">Shipping:</span>
+            <span class="summary-value free-shipping">Free</span>
+        </div>
+
+        <div class="total-row">
+            <span>Total:</span>
+            <span>₹1,950</span>
+        </div>
+
+        <div class="payment-methods">
+            <div class="payment-icons">
+                <div class="payment-icon gpay">G Pay</div>
+                <div class="payment-icon apple-pay"> Pay</div>
+                <div class="payment-icon amazon">amazon</div>
+                <div class="payment-icon paypal">PayPal</div>
+                <div class="payment-icon mastercard">MC</div>
+                <div class="add-more">
+                    + ADD
+                </div>
+            </div>
+        </div>
+
+        <div class="delivery-option">
+            <div class="delivery-radio checked" onclick="toggleRadio(this)"></div>
+            <span class="delivery-text">Cash on delivery</span>
+        </div>
+        <a href="{% url 'place_order' %}" class="place-order-btn text-center text-decoration-none">Place Order</a>
+    </div>
+
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.2/js/bootstrap.bundle.min.js"></script>
+<script>
+    function toggleRadio(radio) {
+        // Remove checked class from all radios
+        document.querySelectorAll('.delivery-radio').forEach(r => {
+            r.classList.remove('checked');
+        });
+
+        // Add checked class to clicked radio
+        radio.classList.add('checked');
+    }
+
+
+    function getCookie(name) {
+        let cookieValue = null;
+        if (document.cookie && document.cookie !== '') {
+            const cookies = document.cookie.split(';');
+            for (let i = 0; i < cookies.length; i++) {
+                const cookie = cookies[i].trim();
+                if (cookie.substring(0, name.length + 1) === (name + '=')) {
+                    cookieValue = decodeURIComponent(cookie.substring(name.length + 1));
+                    break;
+                }
+            }
+        }
+        return cookieValue;
+    }
+
+    // Add click handlers for payment methods
+    document.querySelectorAll('.payment-icon').forEach(icon => {
+        icon.addEventListener('click', function () {
+            // Remove active state from all payment icons
+            document.querySelectorAll('.payment-icon').forEach(p => {
+                p.style.borderColor = '#d1d5db';
+                p.style.boxShadow = 'none';
+            });
+
+            // Add active state to clicked payment method
+            this.style.borderColor = '#06b6d4';
+            this.style.boxShadow = '0 0 0 2px rgba(6, 182, 212, 0.2)';
+
+            console.log('Payment method selected:', this.textContent.trim());
+        });
+    });
+</script>
+<script>
+    // Form validation script
+    document.getElementById('detailsForm').addEventListener('submit', function (event) {
+        event.preventDefault();
+        event.stopPropagation();
+
+        // Clear previous validation states
+        clearValidationStates();
+
+        let isValid = true;
+
+        // Validate First Name
+        const firstName = document.getElementById('firstName');
+        if (!firstName.value.trim()) {
+            showError(firstName, 'First name is required.');
+            isValid = false;
+        } else if (firstName.value.trim().length < 2) {
+            showError(firstName, 'First name must be at least 2 characters long.');
+            isValid = false;
+        } else {
+            showSuccess(firstName);
+        }
+
+        // Validate Tower/City
+        const towerCity = document.getElementById('towerCity');
+        if (!towerCity.value.trim()) {
+            showError(towerCity, 'Tower/City is required.');
+            isValid = false;
+        } else {
+            showSuccess(towerCity);
+        }
+
+        // Validate Phone Number
+        const phoneNumber = document.getElementById('phoneNumber');
+        const phoneRegex = /^[\+]?[1-9][\d]{0,15}$/;
+        if (!phoneNumber.value.trim()) {
+            showError(phoneNumber, 'Phone number is required.');
+            isValid = false;
+        } else if (!phoneRegex.test(phoneNumber.value.replace(/[\s\-\(\)]/g, ''))) {
+            showError(phoneNumber, 'Please enter a valid phone number.');
+            isValid = false;
+        } else {
+            showSuccess(phoneNumber);
+        }
+
+        // Validate Email
+        const emailAddress = document.getElementById('emailAddress');
+        const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+        if (!emailAddress.value.trim()) {
+            showError(emailAddress, 'Email address is required.');
+            isValid = false;
+        } else if (!emailRegex.test(emailAddress.value)) {
+            showError(emailAddress, 'Please enter a valid email address.');
+            isValid = false;
+        } else {
+            showSuccess(emailAddress);
+        }
+
+        // Validate optional fields for format if they have values
+        const companyName = document.getElementById('companyName');
+        if (companyName.value.trim() && companyName.value.trim().length < 2) {
+            showError(companyName, 'Company name must be at least 2 characters long.');
+            isValid = false;
+        } else if (companyName.value.trim()) {
+            showSuccess(companyName);
+        }
+
+        if (isValid) {
+            // Form is valid - in Django, remove preventDefault() and let form submit naturally
+            alert('Form is valid! Ready to submit to Django backend.');
+            // this.submit(); // Uncomment this in your Django template
+        }
+    });
+
+    function showError(element, message) {
+        element.classList.add('is-invalid');
+        element.classList.remove('is-valid');
+        const errorElement = document.getElementById(element.id + '-error');
+        errorElement.textContent = message;
+    }
+
+    function showSuccess(element) {
+        element.classList.add('is-valid');
+        element.classList.remove('is-invalid');
+        const errorElement = document.getElementById(element.id + '-error');
+        errorElement.textContent = '';
+    }
+
+    function clearValidationStates() {
+        const formControls = document.querySelectorAll('.form-control');
+        formControls.forEach(control => {
+            control.classList.remove('is-invalid', 'is-valid');
+        });
+
+        const errorMessages = document.querySelectorAll('.invalid-feedback');
+        errorMessages.forEach(error => {
+            error.textContent = '';
+        });
+    }
+
+    // Real-time validation on blur
+    document.querySelectorAll('.form-control').forEach(input => {
+        input.addEventListener('blur', function () {
+            if (this.hasAttribute('required') && !this.value.trim()) {
+                showError(this, this.labels[0].textContent.replace('*', '').trim() + ' is required.');
+            } else if (this.value.trim()) {
+                // Validate specific fields
+                if (this.type === 'email' && this.value.trim()) {
+                    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+                    if (emailRegex.test(this.value)) {
+                        showSuccess(this);
+                    } else {
+                        showError(this, 'Please enter a valid email address.');
+                    }
+                } else if (this.type === 'tel' && this.value.trim()) {
+                    const phoneRegex = /^[\+]?[1-9][\d]{0,15}$/;
+                    if (phoneRegex.test(this.value.replace(/[\s\-\(\)]/g, ''))) {
+                        showSuccess(this);
+                    } else {
+                        showError(this, 'Please enter a valid phone number.');
+                    }
+                } else if (this.value.trim().length >= 2) {
+                    showSuccess(this);
+                }
+            }
+        });
+    });
+</script>
+{% endblock %}

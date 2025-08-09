@@ -1,0 +1,510 @@
+{% extends 'shop/base.html' %}
+{% load static %}
+
+{% block content %}
+<section class="baby-banner">
+  <div class="banner-content">
+    <div class="banner-text">
+      <h1>Gentle Care for Growing Joy</h1>
+      <p>
+        Premium baby care products crafted with love, purity,<br />
+        and the softest materials – because your baby deserves the best.
+      </p>
+    </div>
+    <div class="banner-image">
+      <img src="{% static 'images/babyr.png' %}" alt="Sleeping baby with bunny">
+    </div>
+  </div>
+  <div class="rainbow-bg">
+    <img src="{% static 'images/rainbow.png' %}" alt="Pastel rainbow background">
+  </div>
+</section>
+
+
+
+<section class="py-5 bg-white mb-4">
+  <div class="container text-center">
+    <h2 style="padding-bottom: 20px; font-size: 48px;font-weight: 500;">Featured Categories</h2>
+    <p class="mb-4 fs-3 fw-semibold">Everything Your Baby Needs</p>
+
+    <div class="row g-4 justify-content-center">
+
+      <div class="row g-4">
+        <!-- Card 1 -->
+        <div class="col-12 col-sm-6 col-md-4 col-lg-3">
+          <div class="custom-card">
+            <img src="{% static 'images/diaper.png' %}" alt="Diapers & Pampers" class="img-fluid">
+            <a href="{% url 'buy_now' %}" class="custom-caption">
+              <span>Diapers & Pampers</span>
+              <span class="custom-arrow"><i class="bi bi-box-arrow-up-right"></i></span>
+            </a>
+          </div>
+        </div>
+
+        <!-- Card 2 -->
+        <div class="col-12 col-sm-6 col-md-4 col-lg-3">
+          <div class="custom-card">
+            <img src="{% static 'images/dress.png' %}" alt="Baby Dress" class="img-fluid">
+            <a href="{% url 'buy_now' %}" class="custom-caption">
+              <span>Baby Dress</span>
+              <span class="custom-arrow"><i class="bi bi-box-arrow-up-right"></i></span>
+            </a>
+          </div>
+        </div>
+
+        <!-- Card 3 -->
+        <div class="col-12 col-sm-6 col-md-4 col-lg-3">
+          <div class="custom-card">
+            <img src="{% static 'images/soap.png' %}" alt="Baby Soap" class="img-fluid">
+            <a href="{% url 'buy_now' %}" class="custom-caption">
+              <span>Baby Soap</span>
+              <span class="custom-arrow"><i class="bi bi-box-arrow-up-right"></i></span>
+            </a>
+          </div>
+        </div>
+
+        <!-- Card 4 -->
+        <div class="col-12 col-sm-6 col-md-4 col-lg-3">
+          <div class="custom-card">
+            <img src="{% static 'images/stroller.png' %}" alt="Baby Stroller & Prams" class="img-fluid">
+            <a href="{% url 'buy_now' %}" class="custom-caption">
+              <span>Baby Stroller & Prams</span>
+              <span class="custom-arrow"><i class="bi bi-box-arrow-up-right"></i></span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<section class="py-5 m">
+  <div class="container">
+    <!-- Section Heading -->
+    <div class="text-center mb-5">
+      <h2 style="padding-bottom: 20px; font-size: 48px;font-weight: 500;">Why Parents Trust Us</h2>
+      <p class="fw-semibold fs-5">Designed with Love. Backed by Science.</p>
+    </div>
+
+    <!-- Cards Row -->
+    <div class="row row-cols-1 row-cols-sm-2 row-cols-md-3 row-cols-lg-5 g-3">
+
+      <!-- Card 1 -->
+      <div class="col">
+        <div class="trust-card">
+          <img src="{% static 'images/trust1.png' %}" alt="Dermatologist Approved" class="trust-image mb-3">
+          <div class="trust-text">
+            <h6>Dermatologist Approved</h6>
+            <p>Every product is tested and safe for even the most sensitive baby skin.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Card 2 -->
+      <div class="col">
+        <div class="trust-card">
+          <img src="{% static 'images/trust2.png' %}" alt="Natural & Non-Toxic" class="trust-image mb-3">
+          <div class="trust-text">
+            <h6>Natural & Non-Toxic Ingredients</h6>
+            <p>We use only gentle, plant based formulas free from harsh chemicals.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Card 3 -->
+      <div class="col">
+        <div class="trust-card">
+          <img src="{% static 'images/trust3.png' %}" alt="Loved by Parents" class="trust-image mb-3">
+          <div class="trust-text">
+            <h6>Loved by Thousands of Parents</h6>
+            <p>Real reviews, real results trusted by families across the country.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Card 4 -->
+      <div class="col">
+        <div class="trust-card">
+          <img src="{% static 'images/trust4.png' %}" alt="Eco-Friendly Promise" class="trust-image mb-3">
+          <div class="trust-text">
+            <h6>Eco-Friendly Promise</h6>
+            <p>From biodegradable packaging to cruelty-free manufacturing, we care for the planet as much as your baby.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Card 5 -->
+      <div class="col">
+        <div class="trust-card">
+          <img src="{% static 'images/trust5.png' %}" alt="Reliable Shipping" class="trust-image mb-3">
+          <div class="trust-text">
+            <h6>Fast & Reliable Shipping</h6>
+            <p>We deliver your baby’s essentials swiftly and safely because every moment counts.</p>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+
+<!-- Best Sellers Section -->
+<section class="my-5">
+  <div class="container">
+    <div class="text-center mb-4">
+      <h2 style="padding-bottom: 20px; font-size: 48px;font-weight: 500;">Best Sellers</h2>
+      <p class="fs-5 fw-semibold">Our Most Loved Products</p>
+    </div>
+
+    <div id="bestSellersCarousel" class="carousel slide" data-bs-ride="carousel">
+      <div class="carousel-inner text-center">
+        <div class="carousel-item active">
+          <div class="row justify-content-center g-5 ps-5 pe-5">
+            <!-- Card 1 -->
+            <div class="col-md-4 d-flex">
+              <div class="product-card position-relative flex-fill" style="border:2px solid #00CFE8">
+                <div class="new-tag">NEW</div>
+                <img src="{% static 'images/wipe1.png' %}" class="product-image" alt="wipes">
+                <div class="product-footer d-flex justify-content-between align-items-center flex-wrap">
+                  <div>
+                    <div class="product-title">wipes</div>
+                    <div class="stars">★★★★★</div>
+                    <div class="price-section">
+                      <span class="mrp">MRP ₹1444.00</span>
+                      <span class="price">Price ₹1299.00</span>
+                    </div>
+                  </div>
+                  <form method="post" action="{% url 'add_to_cart' %}">
+                    {% csrf_token %}
+                    <input type="hidden" name="product_name" value="wipes">
+                    <input type="hidden" name="price" value="1299.00">
+                    <input type="hidden" name="image" value="{% static 'images/wipe1.png' %}">
+                    <button type="submit" class="buy-btn">Buy</button>
+                  </form>
+                </div>
+              </div>
+            </div>
+
+            <!-- Card 2 -->
+            <div class="col-md-4 d-flex">
+              <div class="product-card position-relative flex-fill" style="border:2px solid #00CFE8">
+                <div class="new-tag">NEW</div>
+                <img src="{% static 'images/dress1.png' %}" class="product-image" alt="Mama Miel Baby">
+                <div class="product-footer d-flex justify-content-between align-items-center flex-wrap">
+                  <div>
+                    <div class="product-title">Mama Miel Baby</div>
+                    <div class="stars">★★★★★</div>
+                    <div class="price-section">
+                      <span class="mrp">MRP ₹1444.00</span>
+                      <span class="price">Price ₹1299.00</span>
+                    </div>
+                  </div>
+                   <form method="post" action="{% url 'add_to_cart' %}">
+                    {% csrf_token %}
+                    <input type="hidden" name="product_name" value="Mama Miel Baby">
+                    <input type="hidden" name="price" value="1299.00">
+                    <input type="hidden" name="image" value="{% static 'images/dress1.png' %}">
+                    <button type="submit" class="buy-btn">Buy</button>
+                  </form>
+                </div>
+              </div>
+            </div>
+
+            <!-- Card 3 -->
+            <div class="col-md-4 d-flex">
+              <div class="product-card position-relative flex-fill" style="border:2px solid #00CFE8">
+                <div class="new-tag">NEW</div>
+                <img src="{% static 'images/dress3.png' %}" class="product-image" alt="Zibuyu">
+                <div class="product-footer d-flex justify-content-between align-items-center flex-wrap">
+                  <div>
+                    <div class="product-title">Zibuyu</div>
+                    <div class="stars">★★★★★</div>
+                    <div class="price-section">
+                      <span class="mrp">MRP ₹1444.00</span>
+                      <span class="price">Price ₹1299.00</span>
+                    </div>
+                  </div>
+                  <form method="post" action="{% url 'add_to_cart' %}">
+                    {% csrf_token %}
+                    <input type="hidden" name="product_name" value="Zibuyu">
+                    <input type="hidden" name="price" value="1299.00">
+                    <input type="hidden" name="image" value="{% static 'images/dress3.png' %}">
+                    <button type="submit" class="buy-btn">Buy</button>
+                  </form>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <!-- Add more .carousel-item here if needed -->
+      </div>
+
+      <!-- Carousel Indicators -->
+      <div class="d-flex justify-content-center mt-4">
+        <button type="button" data-bs-target="#bestSellersCarousel" data-bs-slide-to="0" class="active me-2"
+          aria-current="true" aria-label="Slide 1"></button>
+        <button type="button" data-bs-target="#bestSellersCarousel" data-bs-slide-to="1" class="me-2"
+          aria-label="Slide 2"></button>
+        <button type="button" data-bs-target="#bestSellersCarousel" data-bs-slide-to="2" aria-label="Slide 3"></button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="py-5">
+  <div class="container">
+    <!-- Section Header -->
+    <div class="text-center mb-5">
+      <h2 style="padding-bottom: 20px; font-size: 48px;font-weight: 500;">Trending Products</h2>
+      <p class="fw-semibold fs-5">Parent Favorites, Baby Approved</p>
+    </div>
+
+    <!-- Content Row -->
+    <div class="row align-items-center mb-5">
+
+      <!-- Left Image -->
+      <div class="col-md-6 text-center text-md-start mb-4 mb-md-0">
+        <img src="{% static 'images/babystrol.png' %}" alt="Baby Stroller" class="img-fluid rounded-4 shadow-sm" />
+      </div>
+
+      <!-- Right Text Content -->
+      <div class="col-md-6">
+        <h3 class="fw-bold fs-1 mb-3">Baby Stroller</h3>
+        <p class="mb-4 text-muted" style="font-size: 1.1rem;">
+          Explore the world in comfort with our smooth and stylish baby stroller.
+          Designed for safety, ease, and flexibility — perfect for every little adventure.
+          Lightweight, foldable, and parent-friendly for life on the go.
+        </p>
+
+        <!-- Buy Now Button -->
+        <a href="{% url 'buy_now' %}" class="btn btn-lg rounded-pill px-4 py-2"
+          style="background-color: #c9effa; color: #000; font-weight: 600;">
+          Buy Now <i class="bi bi-box-arrow-up-right ms-1"></i>
+        </a>
+      </div>
+
+    </div>
+
+    <!-- Content Row -->
+    <div class="row align-items-center mb-5">
+
+      <!-- Left text content -->
+      <div class="col-md-6">
+        <h3 class="fw-bold fs-1 mb-3">Feeding Bottle</h3>
+        <p class="mb-4 text-muted" style="font-size: 1.1rem;">
+          The baby feding bottle is made from 100% BPA-free, safe materials. Its
+          soft silicone nipple feels natural and gentle on the baby's mouth. The anti-colic design
+          helps to reduce gas and fussiness during feeding. It's lightweight, easy to hold,
+          and perfect for everyday use.
+        </p>
+
+        <!-- Buy Now Button -->
+        <a href="{% url 'buy_now' %}" class="btn btn-lg rounded-pill px-4 py-2"
+          style="background-color: #c9effa; color: #000; font-weight: 600;">
+          Buy Now <i class="bi bi-box-arrow-up-right ms-1"></i>
+        </a>
+      </div>
+
+      <!-- Right image-->
+
+      <div class="col-md-6 text-center text-md-start mb-4 mb-md-0">
+        <img src="{% static 'images/babybol.png' %}" alt="Baby Stroller" class="img-fluid rounded-4 shadow-sm" />
+      </div>
+
+    </div>
+
+    <!-- Content Row -->
+    <div class="row align-items-center mb-5">
+
+      <!-- Left Image -->
+      <div class="col-md-6 text-center text-md-start mb-4 mb-md-0">
+        <img src="{% static 'images/babydia.png' %}" alt="Baby Stroller" class="img-fluid rounded-4 shadow-sm" />
+      </div>
+
+      <!-- Right Text Content -->
+      <div class="col-md-6">
+        <h3 class="fw-bold  fs-1 mb-3">Pampers</h3>
+        <p class="mb-4 text-muted" style="font-size: 1.1rem;">
+          Keep your baby dry, comfy, and smilimg all day with our ultra-soft diapers.
+          Designed with leak-lock technology and breathable layers for extra protection.
+          Gentle on delicate skin, perfect for day and night comfort.
+        </p>
+
+        <!-- Buy Now Button -->
+        <a href="{% url 'buy_now' %}" class="btn btn-lg rounded-pill px-4 py-2"
+          style="background-color: #c9effa; color: #000; font-weight: 600;">
+          Buy Now <i class="bi bi-box-arrow-up-right ms-1"></i>
+        </a>
+      </div>
+
+    </div>
+  </div>
+
+</section>
+
+
+<section class="py-5 text-center">
+  <div class="container">
+    <h2 style="padding-bottom: 20px; font-size: 48px;font-weight: 500;">Customer Testimonials</h2>
+    <p class="fs-5 fw-semibold">Parent Favorites, Baby Approved</p>
+
+    <div class="row justify-content-center mt-5 g-4">
+      <!-- Testimonial 1 -->
+      <div class="col-md-4">
+        <div class="blob-card">
+          <div class="d-flex justify-content-center mb-3 position-relative">
+            <img src="{% static 'images/test1.png' %}" alt="Rahul" class="rounded-circle" width="60" height="60">
+            <img src="{% static 'images/star.jpg' %}" alt="Star" class="position-absolute"
+              style="right: 38%; bottom: 0; width: 20px;">
+          </div>
+          <p class="fw-semibold mb-1">Rahul S. – Bangalore, India</p>
+          <p class="text-muted small mb-0">"We love the stroller – lightweight, easy to fold, and super smooth on roads.
+            Perfect for city walks. The quality feels premium, and my daughter is always comfy in it."</p>
+        </div>
+      </div>
+
+      <!-- Testimonial 2 -->
+      <div class="col-md-4">
+        <div class="blob-card">
+          <div class="d-flex justify-content-center mb-3 position-relative">
+            <img src="{% static 'images/test2.png' %}" alt="Priya" class="rounded-circle" width="60" height="60">
+            <img src="{% static 'images/star.jpg' %}" alt="Star" class="position-absolute"
+              style="right: 38%; bottom: 0; width: 20px;">
+          </div>
+          <p class="fw-semibold mb-1">Priya M. – Chennai, India</p>
+          <p class="text-muted small mb-0">"The EarthBubs diapers are amazing! My baby sleeps through the night without
+            any leaks or rashes. I’ve tried many brands, but this one is truly gentle and reliable."</p>
+        </div>
+      </div>
+
+      <!-- Testimonial 3 -->
+      <div class="col-md-4">
+        <div class="blob-card">
+          <div class="d-flex justify-content-center mb-3 position-relative">
+            <img src="{% static 'images/test3.png' %}" alt="Anika" class="rounded-circle" width="60" height="60">
+            <img src="{% static 'images/star.jpg' %}" alt="Star" class="position-absolute"
+              style="right: 38%; bottom: 0; width: 20px;">
+          </div>
+          <p class="fw-semibold mb-1">Anika R. – Mumbai, India</p>
+          <p class="text-muted small mb-0">"I ordered the baby Soap kit and I'm blown away. The lotion and wash are so
+            gentle, and the natural fragrance is lovely. No irritation at all – just soft, healthy skin."</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Dots -->
+    <div class="mt-5 d-flex justify-content-center gap-3">
+      <span class="rounded-circle bg-secondary" style="width: 8px; height: 8px;"></span>
+      <span class="rounded-circle bg-info" style="width: 12px; height: 12px;"></span>
+      <span class="rounded-circle bg-secondary" style="width: 8px; height: 8px;"></span>
+      <span class="rounded-circle bg-info" style="width: 8px; height: 8px;"></span>
+    </div>
+  </div>
+</section>
+
+
+
+<section class="faq-section text-center pb-5">
+  <div class="container">
+    <h2 style="padding-bottom: 20px; font-size: 48px;font-weight: 500;">Frequently Asked Questions</h2>
+    <p class="fs-5 fw-semibold pb-5">We’re Here to Help – Every Step of the Way</p>
+
+    <div class="accordion" id="faqAccordion">
+      <!-- FAQ 1 -->
+      <div class="accordion-item">
+        <h2 class="accordion-header" id="headingOne">
+          <button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#collapseOne">
+            Are your products safe for newborns?
+          </button>
+        </h2>
+        <div id="collapseOne" class="accordion-collapse collapse show" data-bs-parent="#faqAccordion">
+          <div class="accordion-body">
+            Yes, all our products are dermatological tested and made with gentle, non-toxic ingredients that are safe
+            for newborns and sensitive skin.
+          </div>
+        </div>
+      </div>
+
+      <!-- FAQ 2 -->
+      <div class="accordion-item">
+        <h2 class="accordion-header" id="headingTwo">
+          <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse"
+            data-bs-target="#collapseTwo">
+            How long does delivery take?
+          </button>
+        </h2>
+        <div id="collapseTwo" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+          <div class="accordion-body">
+            Delivery usually takes 3–7 business days depending on your location.
+          </div>
+        </div>
+      </div>
+
+      <!-- FAQ 3 -->
+      <div class="accordion-item">
+        <h2 class="accordion-header" id="headingThree">
+          <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse"
+            data-bs-target="#collapseThree">
+            Can I return or exchange a product?
+          </button>
+        </h2>
+        <div id="collapseThree" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+          <div class="accordion-body">
+            Yes, we offer a 15-day return and exchange policy on all products.
+          </div>
+        </div>
+      </div>
+
+      <!-- FAQ 4 -->
+      <div class="accordion-item">
+        <h2 class="accordion-header" id="headingFour">
+          <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse"
+            data-bs-target="#collapseFour">
+            What payment methods do you accept?
+          </button>
+        </h2>
+        <div id="collapseFour" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+          <div class="accordion-body">
+            We accept all major credit/debit cards, UPI, and wallet payments.
+          </div>
+        </div>
+      </div>
+
+      <!-- FAQ 5 -->
+      <div class="accordion-item">
+        <h2 class="accordion-header" id="headingFive">
+          <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse"
+            data-bs-target="#collapseFive">
+            Are your skincare products organic or natural?
+          </button>
+        </h2>
+        <div id="collapseFive" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+          <div class="accordion-body">
+            Yes, our products are made using natural, safe, and organic ingredients.
+          </div>
+        </div>
+      </div>
+
+      <!-- FAQ 6 -->
+      <div class="accordion-item">
+        <h2 class="accordion-header" id="headingSix">
+          <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse"
+            data-bs-target="#collapseSix">
+            How can I contact customer support?
+          </button>
+        </h2>
+        <div id="collapseSix" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+          <div class="accordion-body">
+            You can reach us via email or the contact form on our website — we’re happy to help!
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+{% endblock %}
